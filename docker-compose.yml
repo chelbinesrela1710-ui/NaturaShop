@@ -1,0 +1,39 @@
+services:
+  catalogue:
+    build: ./catalogue
+    container_name: catalogue-container
+    ports:
+      - "8000:8000"
+    volumes:
+      - catalogue-data:/app/data
+    networks:
+      - naturashop-network
+
+  commandes:
+    build: ./commandes
+    container_name: commandes-container
+    ports:
+      - "8001:8001"
+    volumes:
+      - commandes-data:/app
+    networks:
+      - naturashop-network
+
+  notifications:
+    build: ./notifications
+    container_name: notifications-container
+    ports:
+      - "8002:8002"
+    volumes:
+      - notifications-data:/app/data
+    networks:
+      - naturashop-network
+
+networks:
+  naturashop-network:
+    driver: bridge
+
+volumes:
+  catalogue-data:
+  commandes-data:
+  notifications-data:
